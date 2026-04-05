@@ -1,0 +1,16 @@
+{
+  "name": "Ad — Vidéo Printemps v1",
+  "status": "PAUSED",
+  "adset": "adset-01",
+  "creative": {
+    "title": "Découvrez Keeo",
+    "body": "La solution qui simplifie votre quotidien. Essayez gratuitement.",
+    "call_to_action": "LEARN_MORE",
+    "link_url": "https://keeo.fr?utm_source=meta&utm_campaign=printemps2026",
+    "media": {
+      "type": "VIDEO",
+      "path": "assets/media/printemps-v1.mp4",
+      "thumbnail": "assets/media/printemps-v1-thumb.jpg"
+    }
+  }
+}

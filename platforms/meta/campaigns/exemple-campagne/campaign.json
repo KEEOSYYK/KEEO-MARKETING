@@ -1,0 +1,10 @@
+{
+  "name": "Keeo — Lancement Printemps 2026",
+  "objective": "OUTCOME_TRAFFIC",
+  "status": "PAUSED",
+  "special_ad_categories": [],
+  "buying_type": "AUCTION",
+  "daily_budget": 2000,
+  "bid_strategy": "LOWEST_COST_WITHOUT_CAP",
+  "notes": "Budget en centimes (2000 = 20€)"
+}

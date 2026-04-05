@@ -1,0 +1,15 @@
+{
+  "name": "keeo-marketing",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Monorepo pour la gestion des campagnes publicitaires (Meta, TikTok)",
+  "workspaces": [
+    "platforms/*"
+  ],
+  "scripts": {
+    "meta": "npm run --workspace=platforms/meta",
+    "meta:push": "npm run push --workspace=platforms/meta",
+    "meta:status": "npm run status --workspace=platforms/meta",
+    "meta:preview": "npm run preview --workspace=platforms/meta"
+  }
+}

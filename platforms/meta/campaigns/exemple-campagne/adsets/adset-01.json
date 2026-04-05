@@ -1,0 +1,27 @@
+{
+  "name": "Adset — France 25-45 Intérêts",
+  "status": "PAUSED",
+  "optimization_goal": "LINK_CLICKS",
+  "billing_event": "IMPRESSIONS",
+  "daily_budget": 1000,
+  "start_time": "2026-04-10T00:00:00+0200",
+  "targeting": {
+    "geo_locations": {
+      "countries": ["FR"]
+    },
+    "age_min": 25,
+    "age_max": 45,
+    "genders": [0],
+    "flexible_spec": [
+      {
+        "interests": [
+          { "id": "6003139266461", "name": "Fitness and wellness" }
+        ]
+      }
+    ],
+    "publisher_platforms": ["facebook", "instagram"],
+    "facebook_positions": ["feed", "story", "reels"],
+    "instagram_positions": ["stream", "story", "reels"]
+  },
+  "notes": "Budget en centimes. genders: 0=all, 1=homme, 2=femme"
+}
