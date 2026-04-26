@@ -1,0 +1,23 @@
+{
+  "name": "AS-FR-ADVANTAGE-DRAINAGE",
+  "status": "PAUSED",
+  "optimization_goal": "LEAD_GENERATION",
+  "billing_event": "IMPRESSIONS",
+  "destination_type": "ON_AD",
+  "start_time": "2026-04-10T09:00:00+0200",
+  "targeting": {
+    "geo_locations": {
+      "countries": ["FR"]
+    },
+    "age_min": 18,
+    "age_max": 65,
+    "genders": [2],
+    "targeting_automation": {
+      "advantage_audience": 1
+    },
+    "publisher_platforms": ["facebook", "instagram"],
+    "facebook_positions": ["feed", "story", "facebook_reels"],
+    "instagram_positions": ["stream", "story", "reels", "explore"]
+  },
+  "notes": "Advantage+ Audience : Meta decide, avec suggestions femmes 18-65 FR. Pas de daily_budget (CBO au niveau campagne)."
+}

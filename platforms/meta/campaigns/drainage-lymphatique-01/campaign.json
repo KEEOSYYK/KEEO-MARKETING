@@ -1,0 +1,10 @@
+{
+  "name": "CP-FR-LEADS-KEEOLASER-DRAINAGE-01",
+  "objective": "OUTCOME_LEADS",
+  "status": "PAUSED",
+  "special_ad_categories": [],
+  "buying_type": "AUCTION",
+  "daily_budget": 1000,
+  "bid_strategy": "LOWEST_COST_WITHOUT_CAP",
+  "notes": "CBO a 10 EUR/jour. 2 adsets en A/B test d audience (Advantage+ vs saved audience geo Paris 13)."
+}

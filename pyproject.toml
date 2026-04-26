@@ -1,0 +1,8 @@
+[project]
+name = "keeo-marketing"
+version = "0.1.0"
+description = "Monorepo Keeo — gestion des campagnes publicitaires (Meta, TikTok)"
+requires-python = ">=3.11"
+
+[tool.uv.workspace]
+members = ["platforms/meta", "platforms/tiktok"]

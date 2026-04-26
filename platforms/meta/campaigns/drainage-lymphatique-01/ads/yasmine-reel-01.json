@@ -1,0 +1,17 @@
+{
+  "name": "AD-DRAINAGE-YASMINE-REEL-V1",
+  "status": "PAUSED",
+  "adsets": ["01-advantage-plus", "02-paris-13-geo"],
+  "creative": {
+    "title": "Drainage lymphatique Paris 13 - Keeo Laser",
+    "body": "Jambes lourdes, sensation de gonflement, circulation paresseuse ?\n\nLe drainage lymphatique est une methode douce et manuelle qui relance votre systeme lymphatique, affine votre silhouette et vous redonne une sensation de legerete durable.\n\nChez Keeo Laser, nous pratiquons un protocole expert, adapte a chaque corps et a chaque besoin - dans notre institut au coeur du 13e arrondissement.\n\nLaissez-nous vos coordonnees, on vous rappelle sous 24h pour echanger sur votre besoin.",
+    "link_description": "Institut Keeo Laser - Paris 13e",
+    "call_to_action": "LEARN_MORE",
+    "link_url": "https://www.keeolaser.fr/",
+    "media": {
+      "type": "VIDEO",
+      "path": "assets/media/reel-pub/drainage/yasmine drainage sequence.mp4"
+    }
+  },
+  "notes": "Meme creative duplique sur les 2 adsets via le champ 'adsets' (array). Le push.py cree un Ad object par (creative x adset)."
+}

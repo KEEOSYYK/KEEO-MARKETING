@@ -1,0 +1,43 @@
+{
+  "name": "AS-FR-PARIS13-5KM-DRAINAGE",
+  "status": "PAUSED",
+  "optimization_goal": "LEAD_GENERATION",
+  "billing_event": "IMPRESSIONS",
+  "destination_type": "ON_AD",
+  "start_time": "2026-04-10T09:00:00+0200",
+  "targeting": {
+    "geo_locations": {
+      "location_types": ["home", "recent"],
+      "custom_locations": [
+        {
+          "latitude": 48.8323,
+          "longitude": 2.3561,
+          "radius": 5,
+          "distance_unit": "kilometer",
+          "address_string": "Place d Italie, Paris 13e"
+        }
+      ]
+    },
+    "age_min": 18,
+    "age_max": 65,
+    "genders": [2],
+    "targeting_automation": {
+      "advantage_audience": 0
+    },
+    "flexible_spec": [
+      {
+        "interests": [
+          "Beauty",
+          "Beauty salons",
+          "Cosmetics",
+          "Skin care",
+          "Spa"
+        ]
+      }
+    ],
+    "publisher_platforms": ["facebook", "instagram"],
+    "facebook_positions": ["feed", "story", "facebook_reels"],
+    "instagram_positions": ["stream", "story", "reels", "explore"]
+  },
+  "notes": "Audience sauvegardee : femmes 18-65, rayon 5 km autour de Place d Italie (13e). Interets beaute resolus via TargetingSearch au push."
+}

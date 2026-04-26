@@ -6,47 +6,115 @@ Guide pour passer de la creation manuelle dans Ads Manager a un workflow pilote 
 
 ## 1. Obtenir un acces API Meta
 
-Tu as deja un acces admin sur Ads Manager. Il faut maintenant creer une app Meta pour interagir avec l'API Marketing.
+Tu as deja un acces admin sur Ads Manager et tu as deja cree ton app Meta (`keeo marketing app`). Il reste a configurer le **cas d'utilisation** Marketing API, generer un token, et publier l'app.
 
-### 1.1 Creer l'app Meta
+> **Note importante (2026)** — Meta a remplace l'ancien flow `Ajouter un produit > Marketing API` par un systeme de **cas d'utilisation** ("Use Cases"). C'est ce que tu vois dans ton tableau de bord avec les entrees "Personnaliser le cas d'utilisation Creer et gerer les publicites avec l'API Marketing", etc. Le principe : tu choisis ce que ton app doit faire, et Meta active automatiquement les permissions et endpoints necessaires.
 
-1. Va sur [developers.facebook.com/apps](https://developers.facebook.com/apps)
-2. **Creer une application** > type **Business**
-3. Associe-la a ton Business Manager (celui qui gere ton compte publicitaire)
+### 1.1 Configurer le cas d'utilisation "Creer et gerer les publicites"
 
-### 1.2 Activer l'API Marketing
+Depuis ton tableau de bord ([developers.facebook.com/apps](https://developers.facebook.com/apps) > `keeo marketing app`) :
 
-1. Dans le dashboard de l'app > **Ajouter un produit** > **Marketing API**
-2. Coche les permissions :
-   - `ads_management` — creer/modifier campagnes, adsets, ads
-   - `ads_read` — lire les stats et statuts
-   - `pages_read_engagement` — necessaire pour les creatives qui utilisent ta page
+1. Dans **Personnalisation de l'application et conditions requises**, clique sur **Personnaliser le cas d'utilisation Creer et gerer les publicites avec l'API Marketing**
+2. Tu arrives sur l'ecran de configuration du use case. Tu vas y voir les permissions disponibles. Demande/active :
+   - `ads_management` — creer et modifier campagnes, adsets, ads (ce dont on a besoin pour le push)
+   - `ads_read` — lire campagnes, statuts, insights (pour la commande `status`)
+   - `business_management` — necessaire si tu manipules des assets via le Business Manager
+   - `pages_read_engagement` — pour creer des creatives qui utilisent ta page Facebook
+3. Pour chaque permission, **clique sur "Ajouter"** ou **"Demander l'autorisation"**
 
-### 1.3 Generer un token d'acces
+> Tu peux aussi activer les autres cas d'utilisation listes selon tes besoins futurs :
+> - **Mesurer des donnees de performance publicitaire** (uniquement reporting)
+> - **Capturer et gerer les prospects publicitaires** (lead ads)
+> - **Gerer les publicites pour application** (app install ads)
 
-**Option rapide (dev/test) :**
+### 1.2 Niveaux d'acces : Standard vs Advanced
+
+Apres avoir ajoute les permissions, chacune est en **Acces standard** par defaut :
+
+- **Acces standard** : tu peux uniquement agir sur les comptes publicitaires que tu **possedes ou administres** dans ton Business Manager. **C'est suffisant pour ton cas** (tu pousses des campagnes sur ton propre compte).
+- **Acces avance** : necessaire seulement si tu construis une app qui agit sur les comptes d'autres entreprises (multi-clients). Demande un App Review Meta.
+
+> Pour Keeo, reste en **Acces standard**. Pas besoin d'app review.
+
+### 1.3 Publier l'app
+
+Sur ta capture, tu as **"Non publiee"** dans la sidebar a cote de **Publier**. Une app non publiee fonctionne en mode developpement : seuls les utilisateurs ajoutes en role (admin/dev/testeur) peuvent l'utiliser. **Pour ton usage perso ou interne Keeo, c'est OK et tu n'as pas besoin de publier.**
+
+Tu auras besoin de publier l'app uniquement si :
+- D'autres personnes en dehors des roles assignes doivent generer un token via OAuth
+- Tu fais une integration multi-clients
+
+Si tu publies plus tard : Meta exigera une politique de confidentialite, une icone, un App Review pour les permissions avancees, etc.
+
+### 1.4 Renseigner les informations de base
+
+Avant de generer un token, complete les **Parametres de l'app > Parametres de base** :
+- **Nom d'affichage**, **email de contact**
+- **URL de politique de confidentialite** (obligatoire meme en mode dev pour certaines actions)
+- **Categorie de l'app** : "Business and Pages"
+
+Recupere aussi sur cette page :
+- **App ID** → `META_APP_ID`
+- **App Secret** (clique "Afficher") → `META_APP_SECRET`
+
+### 1.5 Generer un token d'acces
+
+Trois options, du plus simple au plus robuste :
+
+**Option A — Token court (test rapide)**
 1. Va dans [Graph API Explorer](https://developers.facebook.com/tools/explorer/)
-2. Selectionne ton app
-3. Genere un token avec les permissions ci-dessus
-4. Clique **Generate Long-Lived Token** (valide ~60 jours)
+2. **Meta App** : selectionne `keeo marketing app`
+3. **User or Page** : selectionne ton utilisateur
+4. **Permissions** : ajoute `ads_management`, `ads_read`, `business_management`, `pages_read_engagement`
+5. Clique **Generate Access Token** → tu obtiens un token user de ~1h
 
-**Option production (permanent) :**
-1. App > **Parametres** > **Basique** : recupere `App ID` et `App Secret`
-2. Genere un token systeme via Business Manager :
-   Business Settings > System Users > Generate Token
-   Ce token n'expire pas.
+**Option B — Token long (60 jours, recommande pour le dev)**
+1. Genere d'abord un token court (option A)
+2. Va dans [Access Token Debugger](https://developers.facebook.com/tools/debug/accesstoken/)
+3. Colle ton token, clique **Debug**, puis **Extend Access Token**
+4. Tu obtiens un token valide ~60 jours
 
-### 1.4 Recuperer tes IDs
+**Option C — System User Token (permanent, recommande pour la prod)**
+1. Va dans [Business Settings](https://business.facebook.com/settings)
+2. **Utilisateurs > Utilisateurs systeme** > **Ajouter** → cree par exemple `keeo-api-bot` (role : Admin)
+3. Sur le system user, clique **Ajouter des elements** → ajoute ton **compte publicitaire** et ta **page Facebook** (acces complet)
+4. Clique **Generer un nouveau token** → selectionne `keeo marketing app` → coche `ads_management`, `ads_read`, `business_management`, `pages_read_engagement`
+5. **Copie le token immediatement** : il ne s'expire pas mais ne sera plus jamais affiche
+
+> Pour Keeo, je recommande l'**Option C** : token permanent, lie a un user systeme dedie, isole de ton compte perso.
+
+### 1.6 Recuperer tes IDs
 
 | ID | Ou le trouver |
 |---|---|
-| `AD_ACCOUNT_ID` | Ads Manager > URL de la barre d'adresse : `act_XXXXXXXXXX` |
-| `PAGE_ID` | Page Facebook > A propos > transparence de la page, ou via l'URL |
-| `PIXEL_ID` | Events Manager > Data Sources > ID du pixel |
+| `AD_ACCOUNT_ID` | Ads Manager > menu en bas a gauche, ou dans l'URL : `act_XXXXXXXXXX` |
+| `PAGE_ID` | Page Facebook > **A propos** > **Transparence de la Page** > "ID de la Page" |
+| `PIXEL_ID` | [Events Manager](https://business.facebook.com/events_manager) > selectionne ton pixel > l'ID est sous le nom |
+
+### 1.7 Tester le token
+
+Avant de configurer le projet, valide rapidement que tout marche :
+
+```bash
+curl -G "https://graph.facebook.com/v21.0/me" \
+  -d "access_token=TON_TOKEN"
+```
+
+Tu dois recevoir ton nom et ton ID utilisateur (ou system user). Puis teste l'acces au compte pub :
+
+```bash
+curl -G "https://graph.facebook.com/v21.0/act_XXXXXXXXXX" \
+  -d "fields=name,account_status,currency" \
+  -d "access_token=TON_TOKEN"
+```
+
+Si tu obtiens le nom et la devise du compte, c'est bon.
 
 ---
 
 ## 2. Configurer le projet
+
+Le projet utilise **Python 3.11+** avec **`uv`** comme gestionnaire de dependances.
 
 ```bash
 cd platforms/meta
@@ -64,11 +132,13 @@ META_PAGE_ID=987654321
 META_PIXEL_ID=111222333
 ```
 
-Installe les dependances :
+Installe les dependances (depuis la racine du monorepo ou depuis `platforms/meta/`) :
 
 ```bash
-npm install
+uv sync
 ```
+
+`uv` cree automatiquement un venv dans `.venv/` et installe `facebook-business`, `typer`, `python-dotenv` et `rich`.
 
 ---
 
@@ -203,27 +273,24 @@ Equivalent de l'ecran de creation de pub : creative, texte, CTA.
 Avant tout push, verifie ta config localement :
 
 ```bash
-# depuis platforms/meta/
-npm run preview -- campaigns/ma-campagne
-
-# ou depuis la racine du monorepo
-npm run meta:preview -- platforms/meta/campaigns/ma-campagne
+cd platforms/meta
+uv run meta preview campaigns/ma-campagne
 ```
 
-Affiche un resume lisible de toute la campagne : budget, ciblage, creatives. Rien n'est envoye a Meta.
+Affiche un resume lisible de toute la campagne (tables Rich colorees) : budget, ciblage, creatives. Rien n'est envoye a Meta.
 
 ### 5.2 Push (creation en PAUSED)
 
 ```bash
-npm run push -- campaigns/ma-campagne
+uv run meta push campaigns/ma-campagne
 ```
 
 Ce que ca fait, dans l'ordre :
-1. Cree la **campagne** via `POST /{ad_account}/campaigns`
-2. Cree chaque **adset** via `POST /{ad_account}/adsets` en le rattachant a la campagne
+1. Cree la **campagne** via le SDK `facebook_business` (equivalent de `POST /{ad_account}/campaigns`)
+2. Cree chaque **adset** en le rattachant a la campagne
 3. Pour chaque **ad** : cree le **creative** puis l'**ad** en le rattachant a l'adset
 
-Tout est cree en statut **PAUSED**. Tu retrouves tout dans Ads Manager immediatement apres le push.
+Tout est cree en statut **PAUSED** (forcer dans le code meme si tu oublies dans le JSON). Tu retrouves tout dans Ads Manager immediatement apres le push.
 
 ### 5.3 Verifier dans Ads Manager
 
@@ -235,7 +302,7 @@ Tout est cree en statut **PAUSED**. Tu retrouves tout dans Ads Manager immediate
 ### 5.4 Lister les campagnes du compte
 
 ```bash
-npm run status
+uv run meta status
 ```
 
 Affiche toutes les campagnes du compte avec leur statut, objectif et budget.
@@ -257,10 +324,10 @@ cp -r campaigns/exemple-campagne campaigns/ma-nouvelle-campagne
 #    Copier tes videos/images dans assets/media/
 
 # 4. Verifier
-npm run preview -- campaigns/ma-nouvelle-campagne
+uv run meta preview campaigns/ma-nouvelle-campagne
 
 # 5. Pousser
-npm run push -- campaigns/ma-nouvelle-campagne
+uv run meta push campaigns/ma-nouvelle-campagne
 
 # 6. Activer dans Ads Manager (manuellement)
 ```
